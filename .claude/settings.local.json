@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(curl:*)",
+      "Bash(pip3 install:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}
