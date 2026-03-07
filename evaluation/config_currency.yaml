@@ -1,0 +1,39 @@
+prompts:
+  - file://prompts/conversion_prompt.yaml
+
+providers:
+  - id: ollama:gemma2
+  - id: ollama:deepseek-r1
+
+tests:
+  - vars:
+      query: "Convert 100 USD to EUR"
+    assert:
+      - type: icontains
+        value: "EUR"
+      - type: llm-rubric
+        value: "The response converts 100 USD to EUR using a reasonable exchange rate and clearly states the converted amount and currency"
+
+  - vars:
+      query: "How many euros is 500 USD?"
+    assert:
+      - type: icontains
+        value: "EUR"
+      - type: llm-rubric
+        value: "The response converts 500 USD to EUR using a reasonable exchange rate and clearly presents the result"
+
+  - vars:
+      query: "Convert 200 EUR to USD"
+    assert:
+      - type: icontains
+        value: "USD"
+      - type: llm-rubric
+        value: "The response converts 200 EUR to USD using a reasonable exchange rate and clearly states the converted amount"
+
+  - vars:
+      query: "What is 1000 EUR in USD?"
+    assert:
+      - type: icontains
+        value: "USD"
+      - type: llm-rubric
+        value: "The response converts 1000 EUR to USD using a reasonable exchange rate and presents the result in a clear format"

@@ -1,0 +1,39 @@
+prompts:
+  - file://prompts/conversion_prompt.yaml
+
+providers:
+  - id: ollama:mistral
+  - id: ollama:deepseek-r1
+
+tests:
+  - vars:
+      query: "Convert 60 mph to km/h"
+    assert:
+      - type: icontains
+        value: "96"
+      - type: llm-rubric
+        value: "The response correctly converts 60 mph to approximately 96.56 km/h"
+
+  - vars:
+      query: "How fast is 100 km/h in mph?"
+    assert:
+      - type: icontains
+        value: "62"
+      - type: llm-rubric
+        value: "The response correctly converts 100 km/h to approximately 62.14 mph"
+
+  - vars:
+      query: "Convert 30 mph to km/h"
+    assert:
+      - type: icontains
+        value: "48"
+      - type: llm-rubric
+        value: "The response correctly converts 30 mph to approximately 48.28 km/h"
+
+  - vars:
+      query: "What is 120 km/h in mph?"
+    assert:
+      - type: icontains
+        value: "74"
+      - type: llm-rubric
+        value: "The response correctly converts 120 km/h to approximately 74.56 mph"

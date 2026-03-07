@@ -1,0 +1,39 @@
+prompts:
+  - file://prompts/conversion_prompt.yaml
+
+providers:
+  - id: ollama:phi3
+  - id: ollama:qwen2.5
+
+tests:
+  - vars:
+      query: "Convert 1 gallon to liters"
+    assert:
+      - type: icontains
+        value: "3.78"
+      - type: llm-rubric
+        value: "The response correctly converts 1 US gallon to approximately 3.785 liters"
+
+  - vars:
+      query: "How many liters is 5 gallons?"
+    assert:
+      - type: icontains
+        value: "18"
+      - type: llm-rubric
+        value: "The response correctly converts 5 gallons to approximately 18.93 liters"
+
+  - vars:
+      query: "Convert 10 liters to gallons"
+    assert:
+      - type: icontains
+        value: "2.64"
+      - type: llm-rubric
+        value: "The response correctly converts 10 liters to approximately 2.642 US gallons"
+
+  - vars:
+      query: "How many gallons is 50 liters?"
+    assert:
+      - type: icontains
+        value: "13.2"
+      - type: llm-rubric
+        value: "The response correctly converts 50 liters to approximately 13.21 US gallons"
