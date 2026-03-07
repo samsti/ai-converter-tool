@@ -8,8 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "eval": "promptfoo eval",
-    "eval:backend": "promptfoo eval -c ../backend/promptfoo.yaml",
+    "eval": "PROMPTFOO_PYTHON=../backend/.venv/bin/python promptfoo eval -c ../backend/evals/promptfooconfig.yaml",
+    "eval:cloud": "PROMPTFOO_PYTHON=../backend/.venv/bin/python promptfoo eval -c ../backend/evals/promptfooconfig.cloud.yaml",
+    "eval:frontend": "PROMPTFOO_PYTHON=../backend/.venv/bin/python promptfoo eval -c ../backend/evals/promptfooconfig.frontend.yaml",
     "eval:view": "promptfoo view"
   },
   "dependencies": {
