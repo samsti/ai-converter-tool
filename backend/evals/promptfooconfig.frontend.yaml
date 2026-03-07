@@ -1,0 +1,68 @@
+description: "Unit Conversion API — Integration Evaluation"
+
+providers:
+  - id: "http"
+    config:
+      url: "http://localhost:8000/convert"
+      method: POST
+      headers:
+        Content-Type: "application/json"
+      body:
+        query: "{{query}}"
+        model: "llama3.2"
+      transformResponse: "json.result"
+
+prompts:
+  - "{{query}}"
+
+tests:
+  - description: "Weight: kg to lbs"
+    vars:
+      query: "Convert 100 kg to lbs"
+    assert:
+      - type: contains
+        value: "220"
+      - type: icontains
+        value: "lbs"
+
+  - description: "Temperature: Celsius to Fahrenheit (boiling)"
+    vars:
+      query: "Convert 100 Celsius to Fahrenheit"
+    assert:
+      - type: contains
+        value: "212"
+
+  - description: "Distance: meters to feet"
+    vars:
+      query: "Convert 5 meters to feet"
+    assert:
+      - type: contains
+        value: "16.4"
+
+  - description: "Speed: mph to km/h"
+    vars:
+      query: "Convert 60 mph to km/h"
+    assert:
+      - type: contains
+        value: "96"
+
+  - description: "Volume: gallons to liters"
+    vars:
+      query: "Convert 2 gallons to liters"
+    assert:
+      - type: contains
+        value: "7.57"
+
+  - description: "Currency: USD to EUR"
+    vars:
+      query: "Convert 50 USD to EUR"
+    assert:
+      - type: contains
+        value: "46"
+
+  - description: "Unsupported conversion is handled gracefully"
+    vars:
+      query: "Convert 5 kg to cups"
+    assert:
+      - type: icontains
+        value: "not supported"

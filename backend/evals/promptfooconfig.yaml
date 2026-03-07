@@ -1,0 +1,126 @@
+description: "Unit Conversion Agent — LLM Evaluation"
+
+providers:
+  - id: "python:promptfooProvider.py"
+  - id: "ollama:chat:llama3.2"
+    config:
+      apiBaseUrl: "http://localhost:11434"
+      system: "You are a precise unit conversion assistant. Your only job is to perform unit conversions. Extract the numeric value and the source/target units from the user's query and return the converted result clearly. If the requested conversion is not supported, say it is not supported."
+
+prompts:
+  - "{{query}}"
+
+tests:
+  - description: "Weight: kg to lbs"
+    vars:
+      query: "Convert 100 kg to lbs"
+    assert:
+      - type: contains
+        value: "220"
+      - type: icontains
+        value: "pound"
+
+  - description: "Weight: lbs to kg"
+    vars:
+      query: "Convert 220 lbs to kg"
+    assert:
+      - type: icontains
+        value: "kg"
+      - type: contains
+        value: "99"
+
+  - description: "Temperature: Celsius to Fahrenheit (boiling)"
+    vars:
+      query: "Convert 100 Celsius to Fahrenheit"
+    assert:
+      - type: contains
+        value: "212"
+      - type: icontains
+        value: "fahrenheit"
+
+  - description: "Temperature: Fahrenheit to Celsius (freezing)"
+    vars:
+      query: "What is 32 Fahrenheit in Celsius?"
+    assert:
+      - type: contains
+        value: "0"
+      - type: icontains
+        value: "celsi"
+
+  - description: "Distance: meters to feet"
+    vars:
+      query: "Convert 1 meter to feet"
+    assert:
+      - type: contains
+        value: "3.28"
+
+  - description: "Distance: feet to meters"
+    vars:
+      query: "Convert 10 feet to meters"
+    assert:
+      - type: icontains
+        value: "meter"
+
+  - description: "Speed: mph to km/h"
+    vars:
+      query: "Convert 60 mph to km/h"
+    assert:
+      - type: contains
+        value: "96"
+      - type: icontains
+        value: "km/h"
+
+  - description: "Speed: km/h to mph"
+    vars:
+      query: "Convert 100 km/h to mph"
+    assert:
+      - type: contains
+        value: "62"
+      - type: icontains
+        value: "mph"
+
+  - description: "Volume: gallons to liters"
+    vars:
+      query: "Convert 1 gallon to liters"
+    assert:
+      - type: contains
+        value: "3.78"
+      - type: icontains
+        value: "liter"
+
+  - description: "Volume: liters to gallons"
+    vars:
+      query: "Convert 2 liters to gallons"
+    assert:
+      - type: icontains
+        value: "gallon"
+
+  - description: "Currency: USD to EUR"
+    vars:
+      query: "Convert 100 USD to EUR"
+    assert:
+      - type: contains
+        value: "9"
+      - type: icontains
+        value: "eur"
+
+  - description: "Currency: EUR to USD"
+    vars:
+      query: "Convert 50 EUR to USD"
+    assert:
+      - type: icontains
+        value: "usd"
+
+  - description: "Unsupported conversion is handled gracefully"
+    vars:
+      query: "Convert 5 kg to cups"
+    assert:
+      - type: icontains
+        value: "not supported"
+
+  - description: "Non-conversion query is rejected gracefully"
+    vars:
+      query: "What is the capital of France?"
+    assert:
+      - type: icontains
+        value: "not supported"
