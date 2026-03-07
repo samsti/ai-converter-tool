@@ -43,6 +43,39 @@ cd backend
 pytest test/
 ```
 
+### Run promptfoo evaluations
+
+All eval configs are in `backend/evals/`. Run from that directory:
+
+```bash
+cd backend/evals
+```
+
+**Local eval** (agent + local Ollama):
+```bash
+npx promptfoo eval -c promptfooconfig.yaml
+```
+
+**Cloud eval** (agent + local Ollama + Ollama Cloud):
+```bash
+OLLAMA_API_KEY=<your-key> npx promptfoo eval -c promptfooconfig.cloud.yaml
+```
+
+**Frontend/API integration eval** (requires backend running on port 8000):
+```bash
+npx promptfoo eval -c promptfooconfig.frontend.yaml
+```
+
+**View results in the browser:**
+```bash
+npx promptfoo view
+```
+
+> **Prerequisites for evals:**
+> - Ollama running locally with `llama3.2` pulled (`ollama pull llama3.2`)
+> - For the frontend eval: backend server must be running
+> - For the cloud eval: `OLLAMA_API_KEY` environment variable set
+
 ---
 
 ## 3. Frontend
