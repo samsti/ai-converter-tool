@@ -24,6 +24,7 @@ class ConversionRequest(BaseModel):
 
 class ConversionResponse(BaseModel):
     result: str
+    steps: list[str] = []
 
 
 class ModelsResponse(BaseModel):
@@ -48,7 +49,7 @@ async def get_models():
 @app.post("/convert", response_model=ConversionResponse)
 async def convert(request: ConversionRequest):
     try:
-        result = run_agent(request.query, request.model)
-        return ConversionResponse(result=result)
+        data = run_agent(request.query, request.model)
+        return ConversionResponse(result=data["result"], steps=data["steps"])
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
