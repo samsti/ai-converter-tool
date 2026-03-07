@@ -17,6 +17,11 @@ import './App.css'
 const API_URL = 'http://localhost:8000'
 const LS_MODEL_KEY = 'unitConverter.model'
 
+interface ConversionApiResponse {
+  result: string
+  steps: string[]
+}
+
 interface Example {
   label: string
   icon: React.ReactNode
@@ -35,6 +40,7 @@ const EXAMPLES: Example[] = [
 export default function App() {
   const [query, setQuery]         = useState('')
   const [result, setResult]       = useState('')
+  const [steps, setSteps]         = useState<string[]>([])
   const [loading, setLoading]     = useState(false)
   const [error, setError]         = useState('')
 
@@ -89,6 +95,7 @@ export default function App() {
     setLoading(true)
     setError('')
     setResult('')
+    setSteps([])
 
     try {
       const res = await fetch(`${API_URL}/convert`, {
@@ -102,8 +109,9 @@ export default function App() {
         throw new Error(body.detail ?? `Server error: ${res.status}`)
       }
 
-      const data = await res.json()
+      const data: ConversionApiResponse = await res.json()
       setResult(data.result)
+      setSteps(data.steps ?? [])
     } catch (err: unknown) {
       const isNetwork =
         err instanceof TypeError &&
@@ -252,10 +260,20 @@ export default function App() {
 
         {/* Result */}
         {!loading && result && (
-          <div className="status-box result-box">
-            <CheckCircle size={16} strokeWidth={2} className="status-icon-svg" />
-            <p className="result-text">{result}</p>
-          </div>
+          <>
+            <div className="status-box result-box">
+              <CheckCircle size={16} strokeWidth={2} className="status-icon-svg" />
+              <p className="result-text">{result}</p>
+            </div>
+            {steps.length > 0 && (
+              <details className="steps-details">
+                <summary className="steps-summary">Show steps ({steps.length})</summary>
+                <ol className="steps-list">
+                  {steps.map((step, i) => <li key={i} className="steps-item">{step}</li>)}
+                </ol>
+              </details>
+            )}
+          </>
         )}
 
       </div>
